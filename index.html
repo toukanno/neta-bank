@@ -1,1 +1,123 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ネタ・アイデアをストックする手帳アプリ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>📝 ネタバンク ネタ・アイデアをストックする手帳アプリ</h1><p class="sub">neta-bank</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ネタバンク</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(135deg,#fffbeb,#fef3c7,#fde68a);min-height:100vh;color:#451a03}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);padding:1rem;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 20px rgba(180,83,9,.1)}
+header h1{font-size:1.5rem;color:#92400e}
+header p{font-size:.78rem;color:#b45309;margin-top:.2rem}
+.container{max-width:600px;margin:0 auto;padding:1rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.tab{flex:1;padding:.5rem;text-align:center;background:rgba(255,255,255,.6);border:2px solid transparent;border-radius:10px;cursor:pointer;font-size:.85rem;color:#92400e;font-weight:600;transition:all .2s}
+.tab.active{background:#fff;border-color:#f59e0b;box-shadow:0 2px 10px rgba(245,158,11,.15)}
+.card{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:16px;padding:1.1rem;margin-bottom:.8rem;box-shadow:0 4px 20px rgba(180,83,9,.06);border:1px solid rgba(251,191,36,.2)}
+.card h2{color:#92400e;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+label{display:block;font-size:.82rem;color:#78350f;margin-bottom:.3rem;font-weight:600}
+input,textarea,select{width:100%;padding:.55rem .8rem;border:2px solid #fde68a;border-radius:10px;font-size:.88rem;background:#fff;color:#451a03;outline:none;transition:border-color .2s;font-family:inherit;margin-bottom:.6rem}
+input:focus,textarea:focus{border-color:#f59e0b}
+textarea{resize:vertical;min-height:80px}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem 1rem;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:10px;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn:hover{transform:scale(1.03);box-shadow:0 3px 15px rgba(245,158,11,.3)}
+.btn-sm{padding:.35rem .7rem;font-size:.78rem}
+.btn-danger{background:#ef4444}
+.btn-outline{background:transparent;border:2px solid #f59e0b;color:#d97706}
+.btn-outline:hover{background:#f59e0b;color:#fff}
+.tag-btns{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem}
+.tag-btn{padding:.25rem .6rem;border-radius:16px;border:1.5px solid #fde68a;background:transparent;color:#92400e;font-size:.75rem;cursor:pointer;transition:all .2s}
+.tag-btn.sel{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.neta-item{background:#fffbeb;border-radius:12px;padding:.9rem;margin-bottom:.6rem;border:1px solid rgba(251,191,36,.2);animation:fadeIn .3s ease;transition:transform .2s}
+.neta-item:hover{transform:translateY(-1px)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.neta-title{font-weight:700;color:#92400e;font-size:.92rem;margin-bottom:.2rem}
+.neta-body{font-size:.82rem;color:#78350f;line-height:1.6;margin-bottom:.4rem}
+.neta-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.72rem;color:#b45309}
+.neta-tags{display:flex;gap:.2rem;flex-wrap:wrap}
+.neta-tag{background:#fde68a;color:#92400e;padding:.15rem .45rem;border-radius:10px;font-size:.68rem}
+.stars{display:inline-flex;gap:1px;cursor:pointer}
+.star{color:#d4d4d8;font-size:1rem;transition:color .15s}
+.star.filled{color:#f59e0b}
+.search-bar{display:flex;gap:.4rem;margin-bottom:.8rem}
+.search-bar input{margin-bottom:0;flex:1}
+.filter-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.stat-box{text-align:center;padding:.6rem;background:#fffbeb;border-radius:10px;border:1px solid rgba(251,191,36,.2)}
+.stat-num{font-size:1.6rem;font-weight:700;color:#d97706}
+.stat-label{font-size:.72rem;color:#92400e}
+.hidden{display:none}
+.empty{text-align:center;padding:2rem;color:#b45309;opacity:.6;font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+<h1>📝 ネタバンク</h1>
+<p>ネタ・アイデアをストックしよう</p>
+</header>
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="switchTab('add')">追加</div>
+<div class="tab" onclick="switchTab('list')">一覧</div>
+<div class="tab" onclick="switchTab('stats')">統計</div>
+</div>
+<div id="tab-add">
+<div class="card">
+<h2>💡 新しいネタ</h2>
+<label>タイトル</label>
+<input id="netaTitle" placeholder="ネタのタイトル">
+<label>内容</label>
+<textarea id="netaBody" placeholder="ネタの内容を書こう..."></textarea>
+<label>カテゴリ</label>
+<div class="tag-btns" id="catBtns">
+<button class="tag-btn" data-cat="一発ギャグ" onclick="toggleCat(this)">一発ギャグ</button>
+<button class="tag-btn" data-cat="あるある" onclick="toggleCat(this)">あるある</button>
+<button class="tag-btn" data-cat="コント" onclick="toggleCat(this)">コント</button>
+<button class="tag-btn" data-cat="漫才" onclick="toggleCat(this)">漫才</button>
+<button class="tag-btn" data-cat="エピソード" onclick="toggleCat(this)">エピソード</button>
+<button class="tag-btn" data-cat="企画" onclick="toggleCat(this)">企画</button>
+<button class="tag-btn" data-cat="SNS" onclick="toggleCat(this)">SNS</button>
+<button class="tag-btn" data-cat="その他" onclick="toggleCat(this)">その他</button>
+</div>
+<label>評価</label>
+<div class="stars" id="ratingStars" style="margin-bottom:.6rem">
+<span class="star" onclick="setRating(1)">★</span>
+<span class="star" onclick="setRating(2)">★</span>
+<span class="star" onclick="setRating(3)">★</span>
+<span class="star" onclick="setRating(4)">★</span>
+<span class="star" onclick="setRating(5)">★</span>
+</div>
+<button class="btn" onclick="saveNeta()" style="width:100%;justify-content:center">💾 保存する</button>
+</div>
+</div>
+<div id="tab-list" class="hidden">
+<div class="search-bar">
+<input id="searchInput" placeholder="🔍 ネタを検索..." oninput="renderList()">
+</div>
+<div class="filter-tags" id="filterTags"></div>
+<div id="netaList"></div>
+</div>
+<div id="tab-stats" class="hidden">
+<div class="card"><h2>📊 統計</h2><div id="statsContent"></div></div>
+</div>
+</div>
+<script>
+let netas=JSON.parse(localStorage.getItem('netaBank')||'[]'),selectedCats=[],rating=0,filterCat='';
+function switchTab(t){document.querySelectorAll('.tab').forEach((el,i)=>{const tabs=['add','list','stats'];el.classList.toggle('active',tabs[i]===t)});['add','list','stats'].forEach(n=>document.getElementById('tab-'+n).classList.toggle('hidden',n!==t));if(t==='list'){buildFilters();renderList()}if(t==='stats')renderStats()}
+function toggleCat(el){const c=el.dataset.cat;if(selectedCats.includes(c)){selectedCats=selectedCats.filter(x=>x!==c);el.classList.remove('sel')}else{selectedCats.push(c);el.classList.add('sel')}}
+function setRating(n){rating=n;document.querySelectorAll('#ratingStars .star').forEach((s,i)=>s.classList.toggle('filled',i<n))}
+function saveNeta(){const title=document.getElementById('netaTitle').value.trim();const body=document.getElementById('netaBody').value.trim();if(!title){alert('タイトルを入力してください');return}
+netas.unshift({title,body,cats:[...selectedCats],rating,id:Date.now(),createdAt:new Date().toISOString()});localStorage.setItem('netaBank',JSON.stringify(netas));document.getElementById('netaTitle').value='';document.getElementById('netaBody').value='';selectedCats=[];rating=0;document.querySelectorAll('.tag-btn').forEach(b=>b.classList.remove('sel'));document.querySelectorAll('#ratingStars .star').forEach(s=>s.classList.remove('filled'));alert('ネタを保存しました！💡')}
+function buildFilters(){const allCats=[...new Set(netas.flatMap(n=>n.cats))];document.getElementById('filterTags').innerHTML='<button class="tag-btn '+(filterCat===''?'sel':'')+'" onclick="setFilter(\'\')">全て</button>'+allCats.map(c=>`<button class="tag-btn ${filterCat===c?'sel':''}" onclick="setFilter('${c}')">${c}</button>`).join('')}
+function setFilter(c){filterCat=c;buildFilters();renderList()}
+function renderList(){const q=document.getElementById('searchInput').value.trim().toLowerCase();let filtered=netas;if(filterCat)filtered=filtered.filter(n=>n.cats.includes(filterCat));if(q)filtered=filtered.filter(n=>n.title.toLowerCase().includes(q)||n.body.toLowerCase().includes(q));
+const el=document.getElementById('netaList');if(!filtered.length){el.innerHTML='<div class="empty">ネタが見つかりません</div>';return}
+el.innerHTML=filtered.map(n=>`<div class="neta-item"><div class="neta-title">${n.title}</div>${n.body?`<div class="neta-body">${n.body.substring(0,150)}${n.body.length>150?'...':''}</div>`:''}<div class="neta-meta"><span>${'★'.repeat(n.rating)}${'☆'.repeat(5-n.rating)}</span><div class="neta-tags">${n.cats.map(c=>`<span class="neta-tag">${c}</span>`).join('')}</div><span>${new Date(n.createdAt).toLocaleDateString('ja-JP')}</span><button class="btn btn-sm btn-danger" onclick="deleteNeta(${n.id})">削除</button></div></div>`).join('')}
+function deleteNeta(id){if(!confirm('このネタを削除しますか？'))return;netas=netas.filter(n=>n.id!==id);localStorage.setItem('netaBank',JSON.stringify(netas));renderList()}
+function renderStats(){const el=document.getElementById('statsContent');const catCount={};netas.forEach(n=>n.cats.forEach(c=>{catCount[c]=(catCount[c]||0)+1}));const avgRating=netas.length?(netas.reduce((s,n)=>s+n.rating,0)/netas.length).toFixed(1):0;
+const thisMonth=netas.filter(n=>{const d=new Date(n.createdAt);const now=new Date();return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).length;
+el.innerHTML=`<div class="stat-grid"><div class="stat-box"><div class="stat-num">${netas.length}</div><div class="stat-label">総ネタ数</div></div><div class="stat-box"><div class="stat-num">${thisMonth}</div><div class="stat-label">今月追加</div></div><div class="stat-box"><div class="stat-num">${avgRating}</div><div class="stat-label">平均評価</div></div><div class="stat-box"><div class="stat-num">${Object.keys(catCount).length}</div><div class="stat-label">カテゴリ数</div></div></div>${Object.keys(catCount).length?`<div style="margin-top:1rem"><h3 style="font-size:.88rem;color:#92400e;margin-bottom:.5rem">カテゴリ別</h3>${Object.entries(catCount).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem"><span style="font-size:.78rem;width:70px;color:#78350f">${c}</span><div style="flex:1;height:8px;background:#fde68a;border-radius:4px;overflow:hidden"><div style="height:100%;width:${(n/netas.length*100)}%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:4px;transition:width .5s"></div></div><span style="font-size:.72rem;color:#92400e">${n}</span></div>`).join('')}</div>`:''}`}
+</script>
+</body>
+</html>
