@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結するネタバンクアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/neta-bank/
+
+## ライセンス
+
+[MIT License](LICENSE)
